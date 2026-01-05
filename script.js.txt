@@ -1,0 +1,14 @@
+```js
+const btn = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+
+btn.onclick = () => {
+const isDark = html.dataset.theme === 'dark';
+html.dataset.theme = isDark ? 'light' : 'dark';
+btn.textContent = isDark ? '🌙' : '☀️';
+};
+```
+
+
+---

@@ -1,33 +1,30 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <title>MANCO Reader</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <style>
-    body{margin:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh}
-    .page{width:100%;max-width:420px;height:100vh;display:flex;align-items:center;justify-content:center;
-          font-size:48px;font-weight:800;user-select:none}
-    .hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#aaa;font-size:14px}
-  </style>
+<meta charset="UTF-8" />
+<title>MANCO Reader</title>
+<link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div id="page" class="page">1</div>
-  <div class="hint">화면 클릭 → 다음 페이지 (마지막에서 처음으로)</div>
-  <script>
-    const pages = ['1','2','3','4','5'];
-    let i = 0;
-    const el = document.getElementById('page');
-    function render(){
-      el.textContent = pages[i];
-      el.style.background = `linear-gradient(135deg, hsl(${i*60},80%,50%), hsl(${(i*60+120)%360},80%,50%))`;
-    }
-    document.body.addEventListener('click', ()=>{
-      i = (i+1) % pages.length;
-      render();
-    });
-    render();
-  </script>
+<body id="reader">
+<img id="page" />
+
+
+<script>
+const pages = ['001.jpg','002.jpg','003.jpg'];
+let i = 0;
+const img = document.getElementById('page');
+img.src = 'comics/test/ep1/' + pages[i];
+
+
+document.body.onclick = () => {
+i = (i + 1) % pages.length;
+img.src = 'comics/test/ep1/' + pages[i];
+};
+</script>
 </body>
 </html>
+```
+
+
+---
