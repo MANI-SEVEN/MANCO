@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>MANCO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body{margin:0;background:#0f0f12;color:#eee;font-family:Arial,sans-serif}
+    header{padding:16px;text-align:center;font-size:28px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:16px}
+    .card{background:#1b1b22;border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s}
+    .card:hover{transform:scale(1.03)}
+    .thumb{height:240px;background:linear-gradient(135deg,#7c7cff,#ff7cc8);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+    .title{padding:12px;text-align:center}
+    footer{padding:16px;text-align:center;color:#777}
+  </style>
+</head>
+<body>
+  <header>MANCO</header>
+  <div class="grid">
+    <div class="card" onclick="openReader()">
+      <div class="thumb">EP.1</div>
+      <div class="title">클릭으로 넘기는 웹툰</div>
+    </div>
+  </div>
+  <footer>© MANCO</footer>
+  <script>
+    function openReader(){ location.href='reader.html'; }
+  </script>
+</body>
+</html>
